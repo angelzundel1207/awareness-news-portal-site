@@ -38,7 +38,7 @@ export function ShareButton({ anchorId, title, text, itemLabel = 'fact check' }:
     <button
       type="button"
       onClick={handleShare}
-      className="inline-flex items-center gap-2 rounded-full border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       {copied ? (
         <Check className="size-4 text-primary" aria-hidden="true" />
