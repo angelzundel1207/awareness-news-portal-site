@@ -41,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${publicSans.variable} ${bricolage.variable} bg-background`}
+      className={`${publicSans.variable} ${bricolage.variable} scroll-pt-28 scroll-smooth bg-background motion-reduce:scroll-auto md:scroll-pt-20`}
     >
       <body className="font-sans antialiased">
         {children}
