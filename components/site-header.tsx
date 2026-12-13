@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-        <a href="#top" className="flex items-center gap-2 font-heading text-lg font-bold tracking-tight">
+        <a href="#top" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-heading text-base font-bold tracking-tight sm:text-lg">
           <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-md bg-signal">
             <span className="size-2.5 rounded-full bg-signal-foreground" />
           </span>
@@ -33,9 +33,10 @@ export function SiteHeader() {
           <ThemeToggle />
           <a
             href="#issues"
-            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="whitespace-nowrap rounded-full bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:px-4"
           >
-            How can I help?
+            <span className="sm:hidden">Help</span>
+            <span className="hidden sm:inline">How can I help?</span>
           </a>
         </div>
       </div>
