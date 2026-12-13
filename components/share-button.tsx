@@ -35,21 +35,23 @@ export function ShareButton({ anchorId, title, text, itemLabel = 'fact check' }:
   }
 
   return (
-    <button
-      type="button"
-      onClick={handleShare}
-      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-    >
-      {copied ? (
-        <Check className="size-4 text-primary" aria-hidden="true" />
-      ) : (
-        <Share2 className="size-4" aria-hidden="true" />
-      )}
-      {copied ? 'Link copied' : 'Share'}
-      <span className="sr-only"> this {itemLabel}</span>
-      <span className="sr-only" aria-live="polite">
-        {copied ? 'Link copied to clipboard' : ''}
+    <>
+      <button
+        type="button"
+        onClick={handleShare}
+        aria-label={`Share this ${itemLabel}`}
+        className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      >
+        {copied ? (
+          <Check className="size-4 text-primary" aria-hidden="true" />
+        ) : (
+          <Share2 className="size-4" aria-hidden="true" />
+        )}
+        <span aria-hidden="true">{copied ? 'Link copied' : 'Share'}</span>
+      </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? `Link to this ${itemLabel} copied to clipboard` : ''}
       </span>
-    </button>
+    </>
   )
 }
