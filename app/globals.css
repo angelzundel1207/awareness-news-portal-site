@@ -63,6 +63,32 @@
   --ring: oklch(0.47 0.2 262);
 }
 
+.dark {
+  color-scheme: dark;
+  /* night ink */
+  --background: oklch(0.17 0.03 260);
+  --foreground: oklch(0.95 0.006 250);
+  --card: oklch(0.21 0.035 260);
+  --card-foreground: oklch(0.95 0.006 250);
+  --popover: oklch(0.21 0.035 260);
+  --popover-foreground: oklch(0.95 0.006 250);
+  /* civic blue, lifted for dark surfaces */
+  --primary: oklch(0.7 0.15 262);
+  --primary-foreground: oklch(0.17 0.03 260);
+  --secondary: oklch(0.27 0.05 262);
+  --secondary-foreground: oklch(0.95 0.006 250);
+  --muted: oklch(0.26 0.03 260);
+  --muted-foreground: oklch(0.74 0.025 255);
+  --accent: oklch(0.26 0.03 260);
+  --accent-foreground: oklch(0.95 0.006 250);
+  --signal: oklch(0.86 0.16 88);
+  --signal-foreground: oklch(0.2 0.04 260);
+  --destructive: oklch(0.66 0.2 27);
+  --border: oklch(0.3 0.03 260);
+  --input: oklch(0.3 0.03 260);
+  --ring: oklch(0.7 0.15 262);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
