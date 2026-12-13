@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 
 export type SearchItem = {
-  type: 'Briefing' | 'Fact check' | 'Issue' | 'Resource'
+  type: 'Today' | 'Briefing' | 'Fact check' | 'Issue' | 'Resource'
   title: string
   text: string
   issue?: string

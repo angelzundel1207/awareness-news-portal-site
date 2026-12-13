@@ -1,4 +1,11 @@
-import { pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core'
+import { date, jsonb, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core'
+
+export const newsEditions = pgTable('news_editions', {
+  id: serial('id').primaryKey(),
+  editionDate: date('edition_date').notNull(),
+  generatedAt: timestamp('generated_at', { withTimezone: true }).notNull().defaultNow(),
+  payload: jsonb('payload').notNull(),
+})
 
 export const submissions = pgTable('submissions', {
   id: serial('id').primaryKey(),
