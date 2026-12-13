@@ -5,7 +5,15 @@ whyItMatters: Extreme heat is one of the deadliest weather hazards, and older ad
 category: Climate
 region: Global
 date: '2026-12-13'
-sourceName: World Meteorological Organization
-sourceUrl: https://wmo.int
+issue: climate-resilience
+sources:
+  - name: World Meteorological Organization
+    url: https://wmo.int
+  - name: World Health Organization — Heat and health
+    url: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health
+  - name: U.S. National Weather Service
+    url: https://www.weather.gov/safety/heat
+  - name: U.S. Centers for Disease Control and Prevention
+    url: https://www.cdc.gov/heat-health/
 status: published
 ---

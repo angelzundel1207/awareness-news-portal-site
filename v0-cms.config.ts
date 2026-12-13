@@ -3,6 +3,15 @@ import { defineCollection, defineConfig, fields } from 'v0-cms/config'
 
 const status = z.enum(['draft', 'published']).default('published')
 
+const sources = z
+  .array(
+    z.object({
+      name: z.string().min(1),
+      url: fields.url(),
+    }),
+  )
+  .default([])
+
 export default defineConfig({
   collections: {
     briefings: defineCollection({
@@ -22,8 +31,8 @@ export default defineConfig({
         ]),
         region: z.string().default('Global'),
         date: fields.date(),
-        sourceName: z.string().optional(),
-        sourceUrl: fields.url().optional(),
+        issue: fields.reference('issues').optional(),
+        sources,
         status,
       }),
     }),
@@ -37,8 +46,8 @@ export default defineConfig({
         explanation: fields.textarea(),
         spreadOn: z.string().optional(),
         date: fields.date(),
-        sourceName: z.string().optional(),
-        sourceUrl: fields.url().optional(),
+        issue: fields.reference('issues').optional(),
+        sources,
         status,
       }),
     }),

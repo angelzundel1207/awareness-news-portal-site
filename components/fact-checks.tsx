@@ -1,6 +1,8 @@
 import { cms } from '@/lib/cms'
 import { SectionHeading } from './section-heading'
 import { ShareButton } from './share-button'
+import { SourceList } from './source-list'
+import { ChallengeLink } from './challenge-link'
 
 const verdictStyles: Record<string, string> = {
   False: 'bg-destructive text-primary-foreground',
@@ -21,7 +23,7 @@ export async function FactChecks() {
           id="fact-checks-title"
           eyebrow="Viral stories, checked"
           title="Seen it in your feed? Here's the truth."
-          description="Claims spreading online right now, rated against the evidence — with the source so you can check for yourself."
+          description="Claims spreading online right now, rated against the evidence — backed by several independent, well-established sources so you can check for yourself."
         />
         <ul className="grid gap-4 md:grid-cols-2">
           {checks.map((c) => (
@@ -42,23 +44,16 @@ export async function FactChecks() {
                   &ldquo;{c.data.claim}&rdquo;
                 </h3>
                 <p className="leading-relaxed text-muted-foreground">{c.data.explanation}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                  {c.data.sourceName && c.data.sourceUrl && (
-                    <a
-                      href={c.data.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-semibold text-primary underline decoration-2 underline-offset-4 hover:opacity-80"
-                    >
-                      Evidence: {c.data.sourceName}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
+                <div className="mt-auto flex flex-col gap-4">
+                  <SourceList sources={c.data.sources} label="Evidence" />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <ChallengeLink target={`Fact check: ${c.data.claim}`} label="fact check" />
                   <ShareButton
                     anchorId={`fact-${c.slug}`}
                     title={`Fact check: ${c.data.claim}`}
                     text={`Fact check — "${c.data.claim}" is rated ${String(c.data.verdict).toUpperCase()}. ${c.data.explanation}`}
                   />
+                  </div>
                 </div>
               </article>
             </li>

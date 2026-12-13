@@ -1,14 +1,22 @@
 import { ThemeToggle } from '@/components/theme-toggle'
+import { SiteSearch, type SearchItem } from '@/components/site-search'
 
 const links = [
   { href: '#briefings', label: 'Today' },
   { href: '#fact-checks', label: 'Fact checks' },
   { href: '#issues', label: 'Issues' },
   { href: '#verify', label: 'Verify' },
+  { href: '#contribute', label: 'Contribute' },
   { href: '#about', label: 'About' },
 ]
 
-export function SiteHeader() {
+export function SiteHeader({
+  searchItems,
+  searchIssues,
+}: {
+  searchItems: SearchItem[]
+  searchIssues: { slug: string; title: string }[]
+}) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
@@ -30,6 +38,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <SiteSearch items={searchItems} issues={searchIssues} />
           <ThemeToggle />
           <a
             href="#issues"

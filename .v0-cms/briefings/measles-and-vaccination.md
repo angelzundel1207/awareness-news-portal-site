@@ -5,7 +5,13 @@ whyItMatters: Vaccine misinformation travels faster than outbreaks. Sharing info
 category: Health
 region: Global
 date: '2026-12-12'
-sourceName: World Health Organization
-sourceUrl: https://www.who.int/news-room/fact-sheets/detail/measles
+issue: disinformation
+sources:
+  - name: World Health Organization — Measles fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/measles
+  - name: U.S. Centers for Disease Control and Prevention
+    url: https://www.cdc.gov/measles/
+  - name: UNICEF — Immunization
+    url: https://www.unicef.org/immunization
 status: published
 ---
