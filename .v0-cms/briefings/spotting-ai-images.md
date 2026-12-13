@@ -5,7 +5,15 @@ whyItMatters: Fabricated images of disasters and public figures spread within mi
 category: Technology
 region: Global
 date: '2026-12-11'
-sourceName: News Literacy Project
-sourceUrl: https://newslit.org
+issue: disinformation
+sources:
+  - name: News Literacy Project
+    url: https://newslit.org
+  - name: International Fact-Checking Network (Poynter)
+    url: https://www.poynter.org/ifcn/
+  - name: Reuters Fact Check
+    url: https://www.reuters.com/fact-check/
+  - name: AP Fact Check
+    url: https://apnews.com/hub/ap-fact-check
 status: published
 ---

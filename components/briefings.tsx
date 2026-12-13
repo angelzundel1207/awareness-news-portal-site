@@ -2,6 +2,8 @@ import { formatDate } from 'v0-cms/react'
 import { cms } from '@/lib/cms'
 import { SectionHeading } from './section-heading'
 import { ShareButton } from './share-button'
+import { SourceList } from './source-list'
+import { ChallengeLink } from './challenge-link'
 
 export async function Briefings() {
   const entries = (await cms.getEntries('briefings'))
@@ -34,9 +36,13 @@ export async function Briefings() {
                 <p className="leading-relaxed">{lead.data.whyItMatters}</p>
               </div>
             )}
-            <CardFooter slug={lead.slug} title={lead.data.title} summary={lead.data.summary}>
-              <Source name={lead.data.sourceName} url={lead.data.sourceUrl} />
-            </CardFooter>
+            <CardFooter
+              slug={lead.slug}
+              title={lead.data.title}
+              summary={lead.data.summary}
+              sources={lead.data.sources}
+              inverted
+            />
           </article>
           <div className="flex flex-col gap-4 lg:col-span-2">
             {rest.map((b) => (
@@ -44,9 +50,7 @@ export async function Briefings() {
                 <Meta category={b.data.category} region={b.data.region} date={b.data.date} />
                 <h3 className="font-heading text-lg leading-snug font-bold text-balance">{b.data.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{b.data.summary}</p>
-                <CardFooter slug={b.slug} title={b.data.title} summary={b.data.summary}>
-                  <Source name={b.data.sourceName} url={b.data.sourceUrl} />
-                </CardFooter>
+                <CardFooter slug={b.slug} title={b.data.title} summary={b.data.summary} sources={b.data.sources} />
               </article>
             ))}
           </div>
@@ -74,41 +78,35 @@ function Meta({
       </span>
       <span>{region}</span>
       <span aria-hidden="true">·</span>
-      <time dateTime={String(date)}>{formatDate(date)}</time>
+      <time dateTime={isoDate(date)}>{formatDate(isoDate(date))}</time>
     </p>
   )
+}
+
+function isoDate(date: string | Date) {
+  return typeof date === 'string' ? date : date.toISOString().slice(0, 10)
 }
 
 function CardFooter({
   slug,
   title,
   summary,
-  children,
+  sources,
+  inverted,
 }: {
   slug: string
   title: string
   summary: string
-  children: React.ReactNode
+  sources: { name: string; url: string }[]
+  inverted?: boolean
 }) {
   return (
-    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
-      {children}
-      <ShareButton anchorId={`briefing-${slug}`} title={title} text={`${title} — ${summary}`} itemLabel="briefing" />
+    <div className="mt-auto flex flex-col gap-4 pt-2">
+      <SourceList sources={sources} inverted={inverted} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ChallengeLink target={`Briefing: ${title}`} label="briefing" inverted={inverted} />
+        <ShareButton anchorId={`briefing-${slug}`} title={title} text={`${title} — ${summary}`} itemLabel="briefing" />
+      </div>
     </div>
-  )
-}
-
-function Source({ name, url }: { name?: string; url?: string }) {
-  if (!name || !url) return null
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-sm font-semibold underline decoration-2 underline-offset-4 hover:opacity-80"
-    >
-      Source: {name}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
   )
 }
