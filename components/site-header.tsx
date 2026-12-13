@@ -34,6 +34,17 @@ export function SiteHeader() {
           How can I help?
         </a>
       </div>
+      <nav aria-label="Sections" className="border-t md:hidden">
+        <ul className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto px-4 py-2 text-sm font-medium">
+          {links.map((l) => (
+            <li key={l.href} className="shrink-0">
+              <a href={l.href} className="text-muted-foreground transition-colors hover:text-foreground">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   )
 }
