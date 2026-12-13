@@ -7,9 +7,10 @@ type ShareButtonProps = {
   anchorId: string
   title: string
   text: string
+  itemLabel?: string
 }
 
-export function ShareButton({ anchorId, title, text }: ShareButtonProps) {
+export function ShareButton({ anchorId, title, text, itemLabel = 'fact check' }: ShareButtonProps) {
   const [copied, setCopied] = useState(false)
 
   async function handleShare() {
@@ -45,7 +46,7 @@ export function ShareButton({ anchorId, title, text }: ShareButtonProps) {
         <Share2 className="size-4" aria-hidden="true" />
       )}
       {copied ? 'Link copied' : 'Share'}
-      <span className="sr-only"> this fact check</span>
+      <span className="sr-only"> this {itemLabel}</span>
       <span className="sr-only" aria-live="polite">
         {copied ? 'Link copied to clipboard' : ''}
       </span>

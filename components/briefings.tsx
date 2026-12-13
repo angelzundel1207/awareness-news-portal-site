@@ -1,6 +1,7 @@
 import { formatDate } from 'v0-cms/react'
 import { cms } from '@/lib/cms'
 import { SectionHeading } from './section-heading'
+import { ShareButton } from './share-button'
 
 export async function Briefings() {
   const entries = (await cms.getEntries('briefings'))
@@ -20,7 +21,10 @@ export async function Briefings() {
           description="Short, sourced summaries of the stories everyone is talking about — no outrage, no clickbait."
         />
         <div className="grid gap-6 lg:grid-cols-5">
-          <article className="flex flex-col gap-4 rounded-2xl bg-secondary p-6 text-secondary-foreground md:p-8 lg:col-span-3">
+          <article
+            id={`briefing-${lead.slug}`}
+            className="flex flex-col gap-4 rounded-2xl bg-secondary p-6 text-secondary-foreground md:p-8 lg:col-span-3"
+          >
             <Meta category={lead.data.category} region={lead.data.region} date={lead.data.date} inverted />
             <h3 className="font-heading text-2xl font-bold text-balance md:text-3xl">{lead.data.title}</h3>
             <p className="leading-relaxed opacity-90">{lead.data.summary}</p>
@@ -30,15 +34,19 @@ export async function Briefings() {
                 <p className="leading-relaxed">{lead.data.whyItMatters}</p>
               </div>
             )}
-            <Source name={lead.data.sourceName} url={lead.data.sourceUrl} />
+            <CardFooter slug={lead.slug} title={lead.data.title} summary={lead.data.summary}>
+              <Source name={lead.data.sourceName} url={lead.data.sourceUrl} />
+            </CardFooter>
           </article>
           <div className="flex flex-col gap-4 lg:col-span-2">
             {rest.map((b) => (
-              <article key={b.slug} className="flex flex-col gap-3 rounded-2xl border p-5">
+              <article key={b.slug} id={`briefing-${b.slug}`} className="flex flex-col gap-3 rounded-2xl border p-5">
                 <Meta category={b.data.category} region={b.data.region} date={b.data.date} />
                 <h3 className="font-heading text-lg leading-snug font-bold text-balance">{b.data.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{b.data.summary}</p>
-                <Source name={b.data.sourceName} url={b.data.sourceUrl} />
+                <CardFooter slug={b.slug} title={b.data.title} summary={b.data.summary}>
+                  <Source name={b.data.sourceName} url={b.data.sourceUrl} />
+                </CardFooter>
               </article>
             ))}
           </div>
@@ -71,6 +79,25 @@ function Meta({
   )
 }
 
+function CardFooter({
+  slug,
+  title,
+  summary,
+  children,
+}: {
+  slug: string
+  title: string
+  summary: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
+      {children}
+      <ShareButton anchorId={`briefing-${slug}`} title={title} text={`${title} — ${summary}`} itemLabel="briefing" />
+    </div>
+  )
+}
+
 function Source({ name, url }: { name?: string; url?: string }) {
   if (!name || !url) return null
   return (
@@ -78,7 +105,7 @@ function Source({ name, url }: { name?: string; url?: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-auto text-sm font-semibold underline decoration-2 underline-offset-4 hover:opacity-80"
+      className="text-sm font-semibold underline decoration-2 underline-offset-4 hover:opacity-80"
     >
       Source: {name}
       <span className="sr-only"> (opens in a new tab)</span>
