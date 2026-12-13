@@ -1,5 +1,6 @@
 import { cms } from '@/lib/cms'
 import { SectionHeading } from './section-heading'
+import { ShareButton } from './share-button'
 
 const verdictStyles: Record<string, string> = {
   False: 'bg-destructive text-primary-foreground',
@@ -25,7 +26,7 @@ export async function FactChecks() {
         <ul className="grid gap-4 md:grid-cols-2">
           {checks.map((c) => (
             <li key={c.slug}>
-              <article className="flex h-full flex-col gap-4 rounded-2xl border bg-card p-6">
+              <article id={`fact-${c.slug}`} className="flex h-full flex-col gap-4 rounded-2xl border bg-card p-6">
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-xs font-semibold text-muted-foreground">
                     {c.data.spreadOn ? `Spreading on ${c.data.spreadOn}` : 'Viral claim'}
@@ -41,17 +42,24 @@ export async function FactChecks() {
                   &ldquo;{c.data.claim}&rdquo;
                 </h3>
                 <p className="leading-relaxed text-muted-foreground">{c.data.explanation}</p>
-                {c.data.sourceName && c.data.sourceUrl && (
-                  <a
-                    href={c.data.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto text-sm font-semibold text-primary underline decoration-2 underline-offset-4 hover:opacity-80"
-                  >
-                    Evidence: {c.data.sourceName}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                  {c.data.sourceName && c.data.sourceUrl && (
+                    <a
+                      href={c.data.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-primary underline decoration-2 underline-offset-4 hover:opacity-80"
+                    >
+                      Evidence: {c.data.sourceName}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                  <ShareButton
+                    anchorId={`fact-${c.slug}`}
+                    title={`Fact check: ${c.data.claim}`}
+                    text={`Fact check — "${c.data.claim}" is rated ${String(c.data.verdict).toUpperCase()}. ${c.data.explanation}`}
+                  />
+                </div>
               </article>
             </li>
           ))}
