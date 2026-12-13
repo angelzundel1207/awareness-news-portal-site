@@ -9,6 +9,14 @@ import { Issues } from '@/components/issues'
 import { Verify } from '@/components/verify'
 import { Contribute } from '@/components/contribute'
 import { AboutFooter } from '@/components/about-footer'
+import { TodaysIssues } from '@/components/todays-issues'
+import { after } from 'next/server'
+import { getLatestEdition, isStale, refreshEdition } from '@/lib/news/edition'
+import { getUserLocation } from '@/lib/location'
+import { countryName } from '@/lib/news/countries'
+
+export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 async function getSearchIndex() {
   const [briefings, factchecks, issues, resources] = await Promise.all([
@@ -59,18 +67,38 @@ async function getSearchIndex() {
   return { items, issues: liveIssues.map((i) => ({ slug: i.slug, title: i.data.title })), briefings: live(briefings) }
 }
 
+async function loadEdition() {
+  try {
+    let edition = await getLatestEdition()
+    if (!edition) edition = await refreshEdition()
+    else if (isStale(edition)) after(() => refreshEdition().catch(() => null))
+    return edition
+  } catch {
+    return null
+  }
+}
+
 export default async function Page() {
-  const { items, issues, briefings } = await getSearchIndex()
+  const [{ items, issues, briefings }, edition, location] = await Promise.all([getSearchIndex(), loadEdition(), getUserLocation()])
   const latest = briefings
     .map((b) => String(b.data.date))
     .sort()
     .at(-1)
 
+  const liveItems: SearchItem[] = (edition?.issues ?? []).map((i) => ({
+    type: 'Today' as const,
+    title: i.headline,
+    text: `${i.category} ${i.countries.map(countryName).join(' ')} ${i.keyTerms.join(' ')} ${i.takes.map((t) => t.title).join(' ')}`,
+    href: `#live-${i.id}`,
+  }))
+  const updated = edition ? formatDate(edition.generatedAt) : latest ? formatDate(latest) : 'daily'
+
   return (
     <>
-      <SiteHeader searchItems={items} searchIssues={issues} />
+      <SiteHeader searchItems={[...liveItems, ...items]} searchIssues={issues} />
       <main>
-        <Hero updated={latest ? formatDate(latest) : 'daily'} />
+        <Hero updated={updated} />
+        <TodaysIssues edition={edition} location={location} />
         <Briefings />
         <FactChecks />
         <Issues />

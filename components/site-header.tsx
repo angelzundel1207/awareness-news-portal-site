@@ -2,7 +2,8 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { SiteSearch, type SearchItem } from '@/components/site-search'
 
 const links = [
-  { href: '#briefings', label: 'Today' },
+  { href: '#today', label: 'Today' },
+  { href: '#briefings', label: 'Briefings' },
   { href: '#fact-checks', label: 'Fact checks' },
   { href: '#issues', label: 'Issues' },
   { href: '#verify', label: 'Verify' },
