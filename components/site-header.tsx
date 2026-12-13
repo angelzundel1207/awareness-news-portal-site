@@ -1,3 +1,5 @@
+import { ThemeToggle } from '@/components/theme-toggle'
+
 const links = [
   { href: '#briefings', label: 'Today' },
   { href: '#fact-checks', label: 'Fact checks' },
@@ -12,7 +14,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
         <a href="#top" className="flex items-center gap-2 font-heading text-lg font-bold tracking-tight">
           <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-md bg-signal">
-            <span className="size-2.5 rounded-full bg-foreground" />
+            <span className="size-2.5 rounded-full bg-signal-foreground" />
           </span>
           The Civic Signal
         </a>
@@ -27,12 +29,15 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <a
-          href="#issues"
-          className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          How can I help?
-        </a>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a
+            href="#issues"
+            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            How can I help?
+          </a>
+        </div>
       </div>
       <nav aria-label="Sections" className="border-t md:hidden">
         <ul className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto px-4 py-2 text-sm font-medium">

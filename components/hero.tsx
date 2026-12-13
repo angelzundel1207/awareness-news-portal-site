@@ -13,7 +13,7 @@ export function Hero({ updated }: { updated: string }) {
         </p>
         <h1 className="font-heading text-4xl leading-tight font-bold tracking-tight text-balance md:text-6xl">
           Know the facts. Then{' '}
-          <span className="bg-signal px-1 [box-decoration-break:clone]">do something</span>{' '}
+          <span className="bg-signal px-1 text-signal-foreground [box-decoration-break:clone]">do something</span>{' '}
           about them.
         </h1>
         <p className="max-w-prose text-lg leading-relaxed text-muted-foreground text-pretty">
