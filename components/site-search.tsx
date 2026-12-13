@@ -69,6 +69,13 @@ export function SiteSearch({ items, issues }: { items: SearchItem[]; issues: { s
         onClick={(e) => {
           if (e.target === dialogRef.current) close()
         }}
+        onKeyDown={(e) => {
+          // A focused type="search" input consumes Escape to clear itself, so the dialog never receives cancel.
+          if (e.key === 'Escape') {
+            e.preventDefault()
+            close()
+          }
+        }}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-foreground/40 backdrop:backdrop-blur-sm sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-2xl"
       >
         <div className="flex h-full flex-col overflow-hidden bg-background text-foreground sm:max-h-[75vh] sm:rounded-2xl sm:border sm:shadow-xl">
